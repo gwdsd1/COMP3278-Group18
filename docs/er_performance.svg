@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img">
+<title>CS2 Match Explorer - Formal ER Diagram (2/2)</title>
+<defs><marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#172334" stroke-width="1.5"/></marker></defs>
+<rect width="1500" height="1000" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#172334} .small{font-size:17px}.main{font-size:22px;font-weight:600} .attr{font-size:17px}</style>
+<text x="55" y="56" text-anchor="start" font-size="30" font-weight="700">CS2 Match Explorer - Formal ER Diagram (2/2)</text>
+<text x="55" y="88" text-anchor="start" font-size="18">Group 18 | Player-map performance | Entity boxes below repeat the same entity sets from Figure 1</text>
+<polyline points="350.00,275.00 700.00,426.47" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1150.00,275.00 800.00,426.47" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="350.00,730.00 425.00,730.00 425.00,500.00 665.00,450.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1150.00,730.00 1075.00,730.00 1075.00,500.00 835.00,450.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<rect x="150" y="220" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="250" y="257" text-anchor="middle" font-size="23" font-weight="700">Match</text>
+<rect x="1150" y="220" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="1250" y="257" text-anchor="middle" font-size="23" font-weight="700">Map</text>
+<rect x="150" y="700" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="250" y="737" text-anchor="middle" font-size="23" font-weight="700">Player</text>
+<rect x="1150" y="700" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="1250" y="737" text-anchor="middle" font-size="23" font-weight="700">Team</text>
+<polyline points="250.00,220.00 250.00,160.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="250" cy="160" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="250" y="166" class="attr" text-anchor="middle" text-decoration="underline">match_id</text>
+<polyline points="1250.00,220.00 1250.00,160.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="1250" cy="160" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="1250" y="166" class="attr" text-anchor="middle" text-decoration="underline">map_id</text>
+<polyline points="250.00,760.00 250.00,820.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="250" cy="820" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="250" y="826" class="attr" text-anchor="middle" text-decoration="underline">player_id</text>
+<polyline points="1250.00,760.00 1250.00,820.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="1250" cy="820" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="1250" y="826" class="attr" text-anchor="middle" text-decoration="underline">team_id</text>
+<polygon points="665,450 750,410 835,450 750,490" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="750" y="456" text-anchor="middle" font-size="18" font-weight="700">Performance</text>
+<polyline points="710.00,426.00 550.00,280.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="550" cy="280" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="550" y="286" class="attr" text-anchor="middle">kills</text>
+<polyline points="750.00,410.00 750.00,250.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="750" cy="250" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="750" y="256" class="attr" text-anchor="middle">deaths</text>
+<polyline points="790.00,426.00 950.00,280.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="950" cy="280" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="950" y="286" class="attr" text-anchor="middle">assists</text>
+<polyline points="710.00,474.00 550.00,640.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="550" cy="640" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="550" y="646" class="attr" text-anchor="middle">rounds_played</text>
+<polyline points="750.00,490.00 750.00,680.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="750" cy="680" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="750" y="686" class="attr" text-anchor="middle">reported_adr</text>
+<polyline points="790.00,474.00 950.00,640.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="950" cy="640" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="950" y="646" class="attr" text-anchor="middle">total_damage</text>
+<text x="300" y="365" text-anchor="middle" font-size="18">0..N</text>
+<text x="1200" y="365" text-anchor="middle" font-size="18">0..N</text>
+<text x="385" y="570" text-anchor="middle" font-size="18">0..N</text>
+<text x="1115" y="570" text-anchor="middle" font-size="18">0..N</text>
+<rect x="45" y="855" width="1410" height="132" rx="5" fill="#f6f8fa" stroke="#c7d1dc"/>
+<text x="65" y="910" text-anchor="start" font-size="17">Performance maps to player_map_stats. PK = (match_id, map_id, player_id); that triple determines team_id.</text>
+<text x="65" y="937" text-anchor="start" font-size="17">(match_id, map_id) must occur in Played (match_maps): enforced by the composite foreign key.</text>
+<text x="65" y="964" text-anchor="start" font-size="17">The team&#x27;s membership in the match, five players per side, and round consistency are checked on the dataset.</text>
+<text x="65" y="883" text-anchor="start" font-size="17">All four entity sets participate partially; these are the same entities as in Figure 1.</text>
+</svg>

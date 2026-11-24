@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img">
+<title>CS2 Match Explorer - Formal ER Diagram (1/2)</title>
+<defs><marker id="one" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#172334" stroke-width="1.5"/></marker></defs>
+<rect width="1500" height="1000" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#172334} .small{font-size:17px}.main{font-size:22px;font-weight:600} .attr{font-size:17px}</style>
+<text x="55" y="56" text-anchor="start" font-size="30" font-weight="700">CS2 Match Explorer - Formal ER Diagram (1/2)</text>
+<text x="55" y="88" text-anchor="start" font-size="18">Group 18 | Core entities and binary relationships | Underlined attributes are primary keys</text>
+<polyline points="390.00,240.00 300.00,240.00" fill="none" stroke="#172334" stroke-width="1.6" marker-end="url(#one)"/>
+<polyline points="560.00,237.00 650.00,237.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="560.00,243.00 650.00,243.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="940.00,240.00 850.00,240.00" fill="none" stroke="#172334" stroke-width="1.6" marker-end="url(#one)"/>
+<polyline points="1110.00,237.00 1200.00,237.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1110.00,243.00 1200.00,243.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1300.00,270.00 1300.00,420.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1300.00,500.00 1300.00,630.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="940.00,445.00 750.00,445.00 750.00,630.00" fill="none" stroke="#172334" stroke-width="1.6" marker-end="url(#one)"/>
+<polyline points="1110.00,442.00 1147.00,442.00 1147.00,254.00 1200.00,254.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1110.00,448.00 1153.00,448.00 1153.00,260.00 1200.00,260.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="940.00,570.00 820.00,570.00 820.00,630.00" fill="none" stroke="#172334" stroke-width="1.6" marker-end="url(#one)"/>
+<polyline points="1110.00,567.00 1177.00,567.00 1177.00,265.00 1200.00,265.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="1110.00,573.00 1183.00,573.00 1183.00,271.00 1200.00,271.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="300.00,645.00 335.00,645.00 335.00,590.00 390.00,590.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="560.00,590.00 610.00,590.00 610.00,645.00 650.00,645.00" fill="none" stroke="#172334" stroke-width="1.6" marker-end="url(#one)"/>
+<polyline points="300.00,672.00 338.00,672.00 338.00,742.00 390.00,742.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="300.00,678.00 332.00,678.00 332.00,748.00 390.00,748.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<polyline points="560.00,745.00 610.00,745.00 610.00,675.00 650.00,675.00" fill="none" stroke="#172334" stroke-width="1.6" marker-end="url(#one)"/>
+<rect x="100" y="210" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="200" y="247" text-anchor="middle" font-size="23" font-weight="700">Event</text>
+<rect x="650" y="210" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="750" y="247" text-anchor="middle" font-size="23" font-weight="700">Stage</text>
+<rect x="1200" y="210" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="1300" y="247" text-anchor="middle" font-size="23" font-weight="700">Match</text>
+<rect x="100" y="630" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="200" y="667" text-anchor="middle" font-size="23" font-weight="700">Player</text>
+<rect x="650" y="630" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="750" y="667" text-anchor="middle" font-size="23" font-weight="700">Team</text>
+<rect x="1200" y="630" width="200" height="60" fill="#f0f5fa" stroke="#172334" stroke-width="2"/>
+<text x="1300" y="667" text-anchor="middle" font-size="23" font-weight="700">Map</text>
+<polygon points="390,240 475,200 560,240 475,280" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="475" y="246" text-anchor="middle" font-size="18" font-weight="700">HasStage</text>
+<polygon points="940,240 1025,200 1110,240 1025,280" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="1025" y="246" text-anchor="middle" font-size="18" font-weight="700">Schedules</text>
+<polygon points="1215,460 1300,420 1385,460 1300,500" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="1300" y="466" text-anchor="middle" font-size="18" font-weight="700">Played</text>
+<polygon points="940,445 1025,405 1110,445 1025,485" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="1025" y="451" text-anchor="middle" font-size="18" font-weight="700">Team1</text>
+<polygon points="940,570 1025,530 1110,570 1025,610" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="1025" y="576" text-anchor="middle" font-size="18" font-weight="700">Team2</text>
+<polygon points="390,590 475,550 560,590 475,630" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="475" y="596" text-anchor="middle" font-size="18" font-weight="700">CurrentTeam</text>
+<polygon points="390,745 475,705 560,745 475,785" fill="#fff8e9" stroke="#172334" stroke-width="2"/>
+<text x="475" y="751" text-anchor="middle" font-size="18" font-weight="700">LastObserved</text>
+<polyline points="200.00,210.00 200.00,155.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="200" cy="155" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="200" y="161" class="attr" text-anchor="middle" text-decoration="underline">event_id</text>
+<polyline points="750.00,210.00 750.00,155.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="750" cy="155" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="750" y="161" class="attr" text-anchor="middle" text-decoration="underline">stage_id</text>
+<polyline points="1300.00,210.00 1300.00,155.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="1300" cy="155" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="1300" y="161" class="attr" text-anchor="middle" text-decoration="underline">match_id</text>
+<polyline points="200.00,270.00 200.00,325.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="200" cy="325" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="200" y="331" class="attr" text-anchor="middle">name</text>
+<polyline points="750.00,270.00 750.00,325.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="750" cy="325" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="750" y="331" class="attr" text-anchor="middle">name</text>
+<polyline points="1360.00,270.00 1400.00,345.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="1400" cy="345" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="1400" y="351" class="attr" text-anchor="middle">scheduled_at</text>
+<polyline points="200.00,690.00 200.00,820.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="200" cy="820" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="200" y="826" class="attr" text-anchor="middle" text-decoration="underline">player_id</text>
+<polyline points="750.00,690.00 750.00,820.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="750" cy="820" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="750" y="826" class="attr" text-anchor="middle" text-decoration="underline">team_id</text>
+<polyline points="1300.00,690.00 1300.00,820.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="1300" cy="820" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="1300" y="826" class="attr" text-anchor="middle" text-decoration="underline">map_id</text>
+<polyline points="200.00,630.00 200.00,505.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="200" cy="505" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="200" y="511" class="attr" text-anchor="middle">nickname</text>
+<polyline points="750.00,690.00 750.00,745.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="750" cy="745" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="750" y="751" class="attr" text-anchor="middle">name</text>
+<polyline points="1300.00,690.00 1300.00,745.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="1300" cy="745" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="1300" y="751" class="attr" text-anchor="middle">name</text>
+<polyline points="135.00,690.00 108.00,745.00" fill="none" stroke="#172334" stroke-width="1.6"/>
+<ellipse cx="108" cy="745" rx="92" ry="23" fill="white" stroke="#172334" stroke-width="1.5"/>
+<text x="108" y="751" class="attr" text-anchor="middle">last_observed_date</text>
+<text x="340" y="220" text-anchor="middle" font-size="16">0..N</text>
+<text x="600" y="220" text-anchor="middle" font-size="16">1..1</text>
+<text x="890" y="220" text-anchor="middle" font-size="16">0..N</text>
+<text x="1152" y="220" text-anchor="middle" font-size="16">1..1</text>
+<text x="1245" y="395" text-anchor="middle" font-size="16">0..N</text>
+<text x="1245" y="540" text-anchor="middle" font-size="16">0..N</text>
+<text x="840" y="425" text-anchor="middle" font-size="16">0..N</text>
+<text x="1090" y="365" text-anchor="middle" font-size="16">Match: 1..1</text>
+<text x="850" y="550" text-anchor="middle" font-size="16">0..N</text>
+<text x="1110" y="610" text-anchor="middle" font-size="16">Match: 1..1</text>
+<text x="335" y="570" text-anchor="middle" font-size="16">0..1</text>
+<text x="610" y="570" text-anchor="middle" font-size="16">0..N</text>
+<text x="335" y="790" text-anchor="middle" font-size="16">1..1</text>
+<text x="610" y="790" text-anchor="middle" font-size="16">0..N</text>
+<rect x="45" y="870" width="1410" height="105" rx="5" fill="#f6f8fa" stroke="#c7d1dc"/>
+<text x="65" y="898" text-anchor="start" font-size="17">Rectangle = entity set; diamond = relationship; ellipse = attribute; underline = primary key.</text>
+<text x="65" y="925" text-anchor="start" font-size="17">Arrow points to the one side. Double line = total participation; single line = partial participation.</text>
+<text x="65" y="952" text-anchor="start" font-size="17">Six entity sets. Played maps to match_maps, keyed by (match_id, map_id); all other attributes are listed in ER_SCHEMA.md.</text>
+</svg>
