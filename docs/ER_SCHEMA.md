@@ -1,104 +1,103 @@
-# 正式 ER 图与 schema 核对
+# ER Diagrams and Schema Verification
 
-更新于 **2026-11-24**，对应当前 `database/schema.sql`。图分两幅表达同一个模型，共 **6 个实体集、8 张表**。
+The two diagrams describe the same model and correspond to [database/schema.sql](../database/schema.sql). The model has **six entity sets and eight tables**. Last verified on **2026-11-24**.
 
-- [两页矢量 PDF](../output/pdf/ER_Diagrams.pdf) 用于放大审阅和导入报告。
-- [图 1 SVG](er_core.svg) 与 [图 2 SVG](er_performance.svg) 可以继续编辑；下方 PNG 可直接插入 Word。
-- 在仓库根目录运行 `python docs/verify_er_schema.py`，复核键、外键、参与约束的 SQL 映射及当前数据。
+- [Two-page vector PDF](../output/pdf/ER_Diagrams.pdf) for zooming and report use.
+- [Core diagram SVG](er_core.svg) and [performance diagram SVG](er_performance.svg) are editable. The PNG versions appear below.
+- Run `python docs/verify_er_schema.py` from the repository root to verify keys, foreign keys, the SQL mapping for participation constraints, and the current snapshot.
 
-## 1. 图例与两幅图
+## 1. Notation and diagrams
 
-矩形为实体集，菱形为联系集，椭圆为属性。实体主键带下划线。箭头指向“一”的一侧；双线为全参与，单线为部分参与。端点旁的 `0..N / 0..1 / 1..1` 表示一个实体在该联系中参与的次数。
+Rectangles represent entity sets, diamonds represent relationship sets, and ellipses represent attributes. Primary keys are underlined. Arrows point to the one side of a relationship. Double lines indicate total participation and single lines indicate partial participation. Endpoint labels such as `0..N`, `0..1`, and `1..1` give the range of relationship occurrences for one entity.
 
-记号按课程 `02_ER_model.pdf` 中的 Constraints、Keys 和 ER 总结页绘制。图中展示主键与主要业务属性，其余字段列在文末，外键通过联系表达。
+The diagrams follow the Constraints, Keys, and ER summary slides in the course's `02_ER_model.pdf`. They show primary keys and selected attributes. Foreign keys are represented by relationships, and the full column reference appears at the end of this page.
 
-![图 1：六个实体与二元联系](er_core.png)
+![Figure 1. Six entity sets and their binary relationships](er_core.png)
 
-![图 2：同一模型的逐图选手表现联系](er_performance.png)
+![Figure 2. The player performance relationship for one played map](er_performance.png)
 
-图 2 再次画出的 Match、Map、Player、Team 是图 1 的同名实体集。`Performance` 为四元联系，含义是“某选手代表某队，在某场比赛的某张地图上取得这些统计”。`Played` 为 Match 与 Map 的多对多联系，含地图顺序、回合比分和录像来源等属性。
+Match, Map, Player, and Team in Figure 2 are the same entity sets as in Figure 1. The four-way `Performance` relationship stores a player's statistics while representing a team on a specific map in a match. `Played` is the many-to-many relationship between Match and Map. It records map order, round scores, and replay provenance.
 
-## 2. 六个实体集与主键
+## 2. Entity sets and primary keys
 
-| 实体集 | 关系表 | 主键 | 其他身份约束 |
+| Entity set | Table | Primary key | Other identity constraints |
 |---|---|---|---|
-| Event | `events` | `event_id` | `name` 唯一且非空 |
-| Stage | `stages` | `stage_id` | 同届赛事内 `name` 和 `display_order` 分别唯一 |
-| Team | `teams` | `team_id` | `name` 唯一且非空 |
-| Player | `players` | `player_id` | 昵称可重名 |
-| Match | `matches` | `match_id` | `hltv_match_id` 可空且唯一；本地主键与站点 ID 分开保存 |
-| Map | `maps` | `map_id` | `name`、`code` 各自唯一且非空 |
+| Event | `events` | `event_id` | `name` is unique and required |
+| Stage | `stages` | `stage_id` | `name` and `display_order` are each unique within an event |
+| Team | `teams` | `team_id` | `name` is unique and required |
+| Player | `players` | `player_id` | Multiple players can share a nickname |
+| Match | `matches` | `match_id` | `hltv_match_id` is nullable and unique. The app stores the local key and HLTV ID separately |
+| Map | `maps` | `map_id` | `name` and `code` are each unique and required |
 
-## 3. 基数、参与约束与外键
+## 3. Cardinality, participation, and foreign keys
 
-| 联系 | 每个左侧实体的参与次数 | 每个右侧实体的参与次数 | schema 的实现 |
+| Relationship | Participation per entity on the left | Participation per entity on the right | SQLite implementation |
 |---|---|---|---|
-| Event — HasStage — Stage | Event `0..N`，部分参与 | Stage `1..1`，全参与 | `stages.event_id NOT NULL REFERENCES events` |
-| Stage — Schedules — Match | Stage `0..N`，部分参与 | Match `1..1`，全参与 | `matches.stage_id NOT NULL REFERENCES stages` |
-| Team — Team1 — Match | Team `0..N`，部分参与 | Match `1..1`，全参与 | `matches.team1_id NOT NULL REFERENCES teams` |
-| Team — Team2 — Match | Team `0..N`，部分参与 | Match `1..1`，全参与 | `matches.team2_id NOT NULL REFERENCES teams` |
-| Player — CurrentTeam — Team | Player `0..1`，部分参与 | Team `0..N`，部分参与 | `players.current_team_id` 可空外键 |
-| Player — LastObserved — Team | Player `1..1`，全参与 | Team `0..N`，部分参与 | `players.last_observed_team_id` 非空外键；观测日期存于 Player |
-| Match — Played — Map | Match `0..N`，部分参与 | Map `0..N`，部分参与 | `match_maps` 的两个非空外键及复合主键 |
-| Performance 的四个实体端点 | 每个实体均可参与 `0..N` 次 | 四个实体集均为部分参与 | 通过 `player_map_stats` 的非空端点列保存每条联系 |
+| Event — HasStage — Stage | Event `0..N`, partial | Stage `1..1`, total | `stages.event_id NOT NULL REFERENCES events` |
+| Stage — Schedules — Match | Stage `0..N`, partial | Match `1..1`, total | `matches.stage_id NOT NULL REFERENCES stages` |
+| Team — Team1 — Match | Team `0..N`, partial | Match `1..1`, total | `matches.team1_id NOT NULL REFERENCES teams` |
+| Team — Team2 — Match | Team `0..N`, partial | Match `1..1`, total | `matches.team2_id NOT NULL REFERENCES teams` |
+| Player — CurrentTeam — Team | Player `0..1`, partial | Team `0..N`, partial | Nullable foreign key `players.current_team_id` |
+| Player — LastObserved — Team | Player `1..1`, total | Team `0..N`, partial | Required foreign key `players.last_observed_team_id`. Player stores the observation date |
+| Match — Played — Map | Match `0..N`, partial | Map `0..N`, partial | Two required foreign keys and a composite primary key in `match_maps` |
+| Performance (Player, Team, Match, Map) | Each entity can participate `0..N` times | Partial participation for all four entity sets | Each row has required references in `player_map_stats` |
 
-Event 可以尚未配置阶段，Stage 可以尚未排赛，未开赛的 Match 可以没有地图结果。已有一条 Played 或 Performance 记录时，其引用的对象必须存在。当前样本已有完整计分板，ER 的参与约束仍按 schema 允许的状态绘制。
+An event can have no stages yet, a stage can have no matches yet, and a scheduled match can have no map results. Every stored `Played` or `Performance` row must reference existing records. The diagrams show the participation allowed by the schema, including for entities with no related records yet.
 
-## 4. 两张联系表与复合键
+## 4. Relationship tables and composite keys
 
 ### Played → match_maps
 
-- 主键 `(match_id, map_id)` 保证同一场系列赛对同一地图最多一条记录。
-- `UNIQUE(match_id, map_order)` 保证同场的地图顺序号唯一。
-- `match_id → matches.match_id`，`map_id → maps.map_id`。
-- 联系属性包括 `map_order`、`team1_rounds`、`team2_rounds`、`replay_filename` 和 `source_url`。
-- 因此现有 schema 的适用边界包含“同场系列赛不重复同一地图”。
+- The primary key `(match_id, map_id)` allows at most one row per map in a series.
+- `UNIQUE(match_id, map_order)` gives each played map a distinct position within its series.
+- `match_id` references `matches.match_id` and `map_id` references `maps.map_id`.
+- Relationship attributes include `map_order`, `team1_rounds`, `team2_rounds`, `replay_filename`, and `source_url`.
 
 ### Performance → player_map_stats
 
-- 主键 `(match_id, map_id, player_id)` 标识一名选手在一个已打地图上的表现。每条记录代表一次完整地图的选手统计。
-- 函数依赖 `(match_id, map_id, player_id) → team_id` 规定该选手在这一张图中只代表一队。这是四元联系的额外约束，在图 2 的注释中注明。
-- `FOREIGN KEY(match_id, map_id) REFERENCES match_maps(match_id, map_id)` 确保所选 Match–Map 组合确实已登记在 Played 中。
-- `player_id → players.player_id`，`team_id → teams.team_id`。历史代表队取该记录的 `team_id`。
-- 主键中有三个列，但联系连接四个实体；`team_id` 由主键决定。这使当前 schema 与图中的 Performance 定义一致。
+- The primary key `(match_id, map_id, player_id)` identifies one player's statistics for one complete played map.
+- The functional dependency `(match_id, map_id, player_id) → team_id` assigns each player to one team on that played map. Figure 2 records this additional constraint on the four-way relationship.
+- `FOREIGN KEY(match_id, map_id) REFERENCES match_maps(match_id, map_id)` requires the match and map combination to exist in `Played`.
+- `player_id` references `players.player_id` and `team_id` references `teams.team_id`. The row's `team_id` records the team the player represented on that map.
+- Three columns form the primary key. The relationship connects four entity sets because the primary key determines the fourth, Team.
 
-## 5. schema 已强制与数据验收的边界
+## 5. Schema constraints and snapshot checks
 
-| 规则 | 验证方式与当前结果 |
+| Rule | Enforcement or verification |
 |---|---|
-| 8 张表的主键、11 条外键、8 个额外 UNIQUE 约束 | 核对 SQLite PRAGMA；复合外键按一条计 |
-| 二元联系的非空／可空端点 | 核对 `NOT NULL`；当前战队允许 NULL，最近观测战队必须存在 |
-| Match 双方战队不同 | `CHECK(team1_id <> team2_id)` |
-| Played 的地图顺序为正、比分非负且非平局 | `CHECK` 与 `UNIQUE` |
-| 统计非负、爆头数不超过击杀数等 | `schema.sql` 中的列级 `CHECK` |
-| 每张图双方各 5 人、历史代表队属于比赛双方 | 跨表数据验收；当前 1,437 张地图全部通过 |
-| 选手参赛回合数等于双方回合数之和，系列赛与逐图比分一致 | 数据验收；当前快照全部通过 |
-| 仅有阶段或地图目录的父记录允许尚未有子记录 | ER 的部分参与与 schema 的允许状态一致 |
+| Primary keys for eight tables, 11 foreign keys, and eight additional unique constraints | Verified using SQLite PRAGMA commands. Each composite foreign key counts as one constraint |
+| Optional or required endpoints in binary relationships | Checked against `NOT NULL` declarations. Current team is optional and last observed team is required |
+| The two teams in a match are distinct | `CHECK(team1_id <> team2_id)` |
+| Map order is positive and unique within the match, and round scores are nonnegative and unequal | `CHECK` and `UNIQUE` constraints |
+| Statistics are nonnegative and headshot kills cannot exceed total kills | `CHECK` constraints in `schema.sql` |
+| Each played map has five players per side, each representing one of the two teams in the match | Cross-table checks passed for all 1,437 played maps |
+| Player rounds equal the sum of both teams' rounds, and recorded map results agree with the series scores | Snapshot checks passed |
+| Parent rows such as a stage or map may exist before related rows are added | SQLite allows these states, as shown by partial participation in the ER diagram |
 
-当前 schema 对“每图 10 人”等跨表业务规则没有触发器。图中 Performance 各实体集的部分参与，以及下方检查脚本，分别表达结构允许的状态和当前快照的数据检查。正式报告应说明这一区别。
+Cross-table rules such as ten players per played map are verified by the snapshot checks. The schema expresses the allowed participation of each entity set, and the script checks those batch-level rules on the supplied data.
 
-按 `schema.sql + seed.sql` 在内存重建后，与 `app.db` 的表、视图、索引定义及数据逐项一致。结构核对脚本也检查两个复合主键、复合外键和上述数据验收规则。
+Rebuilding from `schema.sql` and `seed.sql` in an in-memory SQLite database reproduces the supplied `app.db` tables, views, indexes, and data. The verifier also checks both composite primary keys and the composite foreign key.
 
-## 6. 全字段对照
+## 6. Column reference
 
-以下字段清单来自当前 `schema.sql` 的 SQLite 元数据。PK 后的数字表示复合主键中的顺序，NN 表示 SQL 显式声明非空。单列 `INTEGER PRIMARY KEY` 由 SQLite 主键语义保证标识。
+The fields below come from the SQLite metadata for `schema.sql`. A number after PK shows a column's position in the primary key, and NN denotes an explicit `NOT NULL` declaration. A single-column `INTEGER PRIMARY KEY` follows SQLite's primary-key semantics.
 
 ### events
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `event_id` | `INTEGER` | PK1 |
 | `name` | `TEXT` | NN |
 | `start_date` | `TEXT` | NN |
 | `end_date` | `TEXT` | NN |
-| `prize_pool` | `INTEGER` | 可空 |
+| `prize_pool` | `INTEGER` | Nullable |
 | `event_mode` | `TEXT` | NN |
 | `location` | `TEXT` | NN |
 | `source_url` | `TEXT` | NN |
 
 ### maps
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `map_id` | `INTEGER` | PK1 |
 | `name` | `TEXT` | NN |
@@ -106,41 +105,41 @@ Event 可以尚未配置阶段，Stage 可以尚未排赛，未开赛的 Match �
 
 ### match_maps
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `match_id` | `INTEGER` | PK1, NN |
 | `map_id` | `INTEGER` | PK2, NN |
 | `map_order` | `INTEGER` | NN |
 | `team1_rounds` | `INTEGER` | NN |
 | `team2_rounds` | `INTEGER` | NN |
-| `replay_filename` | `TEXT` | 可空 |
+| `replay_filename` | `TEXT` | Nullable |
 | `source_url` | `TEXT` | NN |
 
 ### matches
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `match_id` | `INTEGER` | PK1 |
-| `hltv_match_id` | `INTEGER` | 可空 |
+| `hltv_match_id` | `INTEGER` | Nullable |
 | `stage_id` | `INTEGER` | NN |
 | `team1_id` | `INTEGER` | NN |
 | `team2_id` | `INTEGER` | NN |
 | `match_date` | `TEXT` | NN |
-| `scheduled_at` | `TEXT` | 可空 |
-| `best_of` | `INTEGER` | 可空 |
+| `scheduled_at` | `TEXT` | Nullable |
+| `best_of` | `INTEGER` | Nullable |
 | `status` | `TEXT` | NN |
-| `round_no` | `INTEGER` | 可空 |
-| `bracket_label` | `TEXT` | 可空 |
-| `reported_team1_score` | `INTEGER` | 可空 |
-| `reported_team2_score` | `INTEGER` | 可空 |
-| `reported_score_unit` | `TEXT` | 可空 |
+| `round_no` | `INTEGER` | Nullable |
+| `bracket_label` | `TEXT` | Nullable |
+| `reported_team1_score` | `INTEGER` | Nullable |
+| `reported_team2_score` | `INTEGER` | Nullable |
+| `reported_score_unit` | `TEXT` | Nullable |
 | `stage_assignment` | `TEXT` | NN |
 | `source_name` | `TEXT` | NN |
 | `source_url` | `TEXT` | NN |
 
 ### player_map_stats
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `match_id` | `INTEGER` | PK1, NN |
 | `map_id` | `INTEGER` | PK2, NN |
@@ -148,35 +147,35 @@ Event 可以尚未配置阶段，Stage 可以尚未排赛，未开赛的 Match �
 | `team_id` | `INTEGER` | NN |
 | `kills` | `INTEGER` | NN |
 | `deaths` | `INTEGER` | NN |
-| `assists` | `INTEGER` | 可空 |
-| `total_damage` | `INTEGER` | 可空 |
+| `assists` | `INTEGER` | Nullable |
+| `total_damage` | `INTEGER` | Nullable |
 | `rounds_played` | `INTEGER` | NN |
 | `headshot_kills` | `INTEGER` | NN |
 | `opening_kills` | `INTEGER` | NN |
 | `opening_deaths` | `INTEGER` | NN |
-| `grenades_thrown` | `INTEGER` | 可空 |
-| `reported_adr` | `REAL` | 可空 |
-| `kast_pct` | `REAL` | 可空 |
-| `rating_3` | `REAL` | 可空 |
-| `flash_assists` | `INTEGER` | 可空 |
+| `grenades_thrown` | `INTEGER` | Nullable |
+| `reported_adr` | `REAL` | Nullable |
+| `kast_pct` | `REAL` | Nullable |
+| `rating_3` | `REAL` | Nullable |
+| `flash_assists` | `INTEGER` | Nullable |
 | `stats_source` | `TEXT` | NN |
 | `source_url` | `TEXT` | NN |
-| `grenades_source_url` | `TEXT` | 可空 |
+| `grenades_source_url` | `TEXT` | Nullable |
 
 ### players
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `player_id` | `INTEGER` | PK1 |
 | `nickname` | `TEXT` | NN |
-| `country_or_region` | `TEXT` | 可空 |
-| `current_team_id` | `INTEGER` | 可空 |
+| `country_or_region` | `TEXT` | Nullable |
+| `current_team_id` | `INTEGER` | Nullable |
 | `last_observed_team_id` | `INTEGER` | NN |
 | `last_observed_date` | `TEXT` | NN |
 
 ### stages
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `stage_id` | `INTEGER` | PK1 |
 | `event_id` | `INTEGER` | NN |
@@ -188,8 +187,8 @@ Event 可以尚未配置阶段，Stage 可以尚未排赛，未开赛的 Match �
 
 ### teams
 
-| 字段 | 类型 | 标记 |
+| Column | Type | Constraints |
 |---|---|---|
 | `team_id` | `INTEGER` | PK1 |
 | `name` | `TEXT` | NN |
-| `country_or_region` | `TEXT` | 可空 |
+| `country_or_region` | `TEXT` | Nullable |
