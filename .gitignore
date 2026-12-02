@@ -9,3 +9,14 @@ __pycache__/
 *.zip
 /COMP3278_Group_Project_Instructions.pdf
 /sqlite3.exe
+
+# Local coursework and recording files
+/TEAM_HANDOFF.md
+/GP_Project_Proposal.md
+/report.pdf
+/video.mp4
+/video.mov
+/video_link.txt
+/audio[0-9]*.m4a
+/video[0-9]*.mp4
+/recording.conf

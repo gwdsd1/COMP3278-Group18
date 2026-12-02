@@ -378,15 +378,3 @@ Q5 preserves valid pairs without a recorded meeting. Q6 counts recorded maps. Q8
 Q9 用 `match_id` 和 `map_id` 查一张已打地图，显示历史代表队、选手昵称、击杀、死亡、助攻、爆头击杀、首杀、ADR、KAST 和 Rating 3.0。选手按当场代表队分组，组内按击杀数排序。以北京决赛为例，可从 IEM Beijing 2026 点进 The MongolZ 对 MOUZ，再从 Mirage 切换到 Dust2 或 Inferno。
 
 Q9 uses `match_id` and `map_id` to fetch one played map. It shows the team represented in that match, nickname, kills, deaths, assists, headshot kills, opening kills, ADR, KAST, and Rating 3.0. The page groups players by team and sorts by kills within each team. For example, open IEM Beijing 2026, select The MongolZ vs MOUZ, and switch from Mirage to Dust2 or Inferno.
-
-## 6. 三人分工 / Three-person split
-
-| 成员 / Member | 负责 / Responsibility |
-|---|---|
-| A | ER 图、数据库约束、数据与来源验收、Q1–Q2 / ER diagram, constraints, data validation, Q1–Q2 |
-| B | Q3–Q5、starter kit 接入、赛果与逐图演示 / Q3–Q5, starter-kit integration, results and map demo |
-| C | Q6–Q8、统计口径、报告功能表与统计演示 / Q6–Q8, statistical definitions, feature table and stats demo |
-
-三人共同核对报告、录制与打包。功能验收可以用 `2400011` 的地图结果和计分板，或 `2398757` 的 3:0 决赛与 Inferno 计分板。现有数据和 SQL 可以离线使用。
-
-All three members review the report, record the video and test the submission package. Use `2400011` for a map and scoreboard demo, or `2398757` for the 3–0 series and its Inferno scoreboard. The supplied data and SQL work offline. Full player-map coverage still requires an authorized export or additional verifiable replays.
